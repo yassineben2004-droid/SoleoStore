@@ -6,7 +6,7 @@
    ============================================================ */
 (function () {
 const C = window.CATALOGO;
-const CHIAVE = 'as_cart_v1';
+const CHIAVE = 'soleo_cart_v1';
 const fmt = C.fmt;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
@@ -27,14 +27,14 @@ function salva(a) {
 
 /* ---------- stile del pannello ---------- */
 const css = `
-.cart-btn{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;padding:6px 8px;line-height:1}
-.cart-btn .n{position:absolute;top:-2px;right:-3px;min-width:19px;height:19px;border-radius:10px;background:#ff6a3d;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+.cart-btn{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#2e1f18;font-size:22px;cursor:pointer;padding:6px 8px;line-height:1}
+.cart-btn .n{position:absolute;top:-2px;right:-3px;min-width:19px;height:19px;border-radius:10px;background:#c8623a;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
 .cart-btn .n[hidden]{display:none}
-.cart-velo{position:fixed;inset:0;background:rgba(11,31,61,.45);z-index:90;opacity:0;pointer-events:none;transition:.2s}
+.cart-velo{position:fixed;inset:0;background:rgba(46,31,24,.45);z-index:90;opacity:0;pointer-events:none;transition:.2s}
 .cart-velo.on{opacity:1;pointer-events:auto}
 .cart-pan{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fbf7f1;z-index:91;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#17243a}
-.cart-pan.on{transform:none;box-shadow:-10px 0 40px rgba(11,31,61,.18)}
-.cart-testa{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:#0b1f3d;color:#fff}
+.cart-pan.on{transform:none;box-shadow:-10px 0 40px rgba(46,31,24,.18)}
+.cart-testa{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:#2e1f18;color:#fff}
 .cart-testa b{font-size:16px;letter-spacing:.2px}
 .cart-testa button{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
 .cart-corpo{flex:1;overflow:auto;padding:14px 16px}
@@ -44,22 +44,22 @@ const css = `
 .cart-riga .mini{width:58px;height:58px;flex:0 0 58px;border-radius:10px;overflow:hidden;background:#f3ece1;display:flex;align-items:center;justify-content:center;font-size:24px}
 .cart-riga .mini img{width:100%;height:100%;object-fit:cover}
 .cart-riga .cosa{flex:1;min-width:0}
-.cart-riga .nm{font-weight:800;font-size:14px;color:#0b1f3d}
+.cart-riga .nm{font-weight:800;font-size:14px;color:#2e1f18}
 .cart-riga .dt{font-size:12.5px;color:#5e6b80;margin-top:1px}
 .cart-riga .pr{font-weight:800;font-size:14px;white-space:nowrap}
 .cart-riga .via{background:none;border:0;color:#9aa5b5;font-size:20px;cursor:pointer;padding:2px 4px;line-height:1}
 .cart-vuoto{text-align:center;color:#5e6b80;padding:30px 10px;font-size:15px}
 .cart-sugg h4{font-size:12px;letter-spacing:.8px;color:#5e6b80;margin:18px 0 9px}
 .cart-sugg .lista{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.cart-sugg a{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #e7dfd2;border-radius:11px;padding:8px;text-decoration:none;color:#0b1f3d;font-size:12.5px;font-weight:700;line-height:1.25}
+.cart-sugg a{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #e7dfd2;border-radius:11px;padding:8px;text-decoration:none;color:#2e1f18;font-size:12.5px;font-weight:700;line-height:1.25}
 .cart-sugg a .mini{width:38px;height:38px;flex:0 0 38px;border-radius:8px;overflow:hidden;background:#f3ece1;display:flex;align-items:center;justify-content:center;font-size:18px}
 .cart-sugg a .mini img{width:100%;height:100%;object-fit:cover}
 .cart-sugg a small{display:block;font-weight:600;color:#5e6b80}
 .cart-piede{border-top:1px solid #e7dfd2;background:#fff;padding:14px 18px calc(14px + env(safe-area-inset-bottom))}
 .cart-t{display:flex;justify-content:space-between;font-size:14px;color:#5e6b80;margin-bottom:6px}
 .cart-t.sc span:last-child{color:#1f9d6b;font-weight:700}
-.cart-t.fin{font-size:18px;font-weight:800;color:#0b1f3d;margin:8px 0 12px}
-.cart-vai{display:block;width:100%;background:#ff6a3d;color:#fff;border:0;border-radius:13px;padding:17px;font-size:16px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit}
+.cart-t.fin{font-size:18px;font-weight:800;color:#2e1f18;margin:8px 0 12px}
+.cart-vai{display:block;width:100%;background:#c8623a;color:#fff;border:0;border-radius:13px;padding:17px;font-size:16px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit}
 .cart-vai[aria-disabled=true]{opacity:.5;pointer-events:none}
 .cart-nota{font-size:11.5px;color:#5e6b80;text-align:center;margin-top:8px}
 `;
@@ -88,7 +88,7 @@ function monta() {
     h.style.position = h.style.position || 'sticky';
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'cart-btn'; b.setAttribute('aria-label', 'Apri il carrello');
-    b.innerHTML = '🛒<span class="n" id="cartN" hidden>0</span>';
+    b.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="n" id="cartN" hidden>0</span>';
     b.onclick = apri;
     h.appendChild(b);
   }

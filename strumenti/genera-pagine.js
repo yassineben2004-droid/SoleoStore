@@ -134,10 +134,18 @@ function chiaro(hex) {   // very light version of the accent color, for badges
   return '#' + [m(r), m(g), m(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
 
-const TOPBAR = `<div class="topbar">🚚 SPEDIZIONE GRATUITA · FINO AL -${S3}% CON I BUNDLE</div>`;
+const TOPBAR = `<div class="topbar">Spedizione gratuita in tutta Italia · Fino al -${S3}% con i bundle</div>`;
 
-const FOOTER = `<footer>
+const SOLE = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 22a11 11 0 0 1 22 0"/><path d="M3 26h26"/><path d="M16 4v4M6.5 8.5l2.8 2.8M25.5 8.5l-2.8 2.8M2 16h3M27 16h3"/></svg>`;
+const HEADER = `<header><div class="wrap testa-in"><a class="logo" href="index.html" aria-label="Soleo, torna alla home">${SOLE}<span>Soleo</span></a><nav><a href="index.html#shop">Prodotti</a><a href="contact.html">Contatti</a></nav></div></header>`;
+const onda = (dir, col) => dir === 'su'
+  ? `<svg class="onda su" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C260 4 520 4 760 26s520 30 680 4V60H0z" fill="${col}" opacity=".35"/><path d="M0 40C300 14 560 18 800 36s460 22 640 2V60H0z" fill="${col}"/></svg>`
+  : `<svg class="onda giu" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v26c-180 26-420 30-680 8S260 6 0 30z" fill="${col}"/></svg>`;
+
+const FOOTER = `<div class="pie-onda">${onda('su', '#c8623a')}</div>
+<footer>
   <div class="wrap">
+    <div class="logo" style="justify-content:center;color:#fff;margin-bottom:14px">${SOLE}<span>Soleo</span></div>
     <a href="index.html">Tutti i prodotti</a>
     <a href="terms.html">Termini di vendita</a>
     <a href="privacy.html">Privacy e cookie</a>
@@ -147,6 +155,7 @@ const FOOTER = `<footer>
       Soleo · Email: ${C.email}<br>
       Prezzi in euro, IVA inclusa. I colori possono variare leggermente rispetto alle foto a seconda dello schermo.
     </div>
+    <div class="pagamenti" style="margin-top:16px"><span>VISA</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>G Pay</span></div>
   </div>
 </footer>`;
 
@@ -184,6 +193,7 @@ function head({ titolo, meta, url, og, accento, tipo, prezzo }) {
 ${prezzo ? `<meta property="product:price:amount" content="${(prezzo / 100).toFixed(2)}">
 <meta property="product:price:currency" content="EUR">
 ` : ''}<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/lora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
 ${accento ? `<style>:root{--accento:${accento};--accento-chiaro:${chiaro(accento)}}</style>\n` : ''}${PM_MANCA}
 </head>`;
@@ -201,7 +211,7 @@ function paginaProdotto(id) {
 
 ${TOPBAR}
 
-<header><a href="index.html"><img src="img/logo.png" alt="Soleo"></a></header>
+${HEADER}
 
 <div class="wrap">
   <section class="hero">
@@ -215,16 +225,14 @@ ${TOPBAR}
     </div>
 
     <div class="info">
-      <span class="badge">${t.badge}</span>
       <h1>${esc(p.nome)}</h1>
       <div class="prezzo-top">${barr(p)}${fmt(p.prezzo)}<small>${p.prezzoNota || 'al ' + p.unita[0]} · spedizione gratuita</small></div>
-      <p class="sub">${t.sub}</p>
 
-      <div class="chips">
-        ${t.chips.map(c => `<div class="chip">${c}</div>`).join('\n        ')}
-      </div>
+      <ul class="punti">
+        ${t.chips.map(c => `<li>${c}</li>`).join('\n        ')}
+      </ul>
 
-      <div class="etichetta">SCEGLI IL TUO BUNDLE</div>
+      <div class="divisore">Bundle e risparmio</div>
       <div class="offerte" id="offerte"></div>
 ${p.opzioni.length ? `
       <div class="etichetta">SCEGLI LE OPZIONI</div>` : ''}
@@ -234,29 +242,26 @@ ${p.opzioni.length ? `
 
       <button class="cta" id="compra" type="button">Aggiungi al carrello</button>
 
-      <div class="fiducia">
-        <div><b>🚚</b>Spedizione gratuita</div>
-        <div><b>↩️</b>Reso entro 14 giorni</div>
-        <div><b>🔒</b>Pagamento sicuro</div>
-      </div>
       <div class="pagamenti"><span>VISA</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>G Pay</span></div>
+
+      <div class="info-acc">
+        <details><summary>✨ Com'è fatto</summary><p>${t.sub}</p></details>
+        <details><summary>🚚 Spedizione gratuita e tracciata</summary><p>Prepariamo l'ordine in 1-2 giorni lavorativi, poi la consegna richiede 7-12 giorni lavorativi. Ricevi il numero di tracciamento via email appena il pacco parte.</p></details>
+        <details><summary>↩️ Reso entro 14 giorni</summary><p>Puoi restituire il prodotto entro 14 giorni dalla consegna. Tutti i dettagli in <a href="shipping.html#returns">Spedizioni e resi</a>.</p></details>
+      </div>
     </div>
 
   </section>
 </div>
 
-<!-- ---------- description ---------- -->
-<section class="desc">
+<!-- ---------- racconto: titoli grandi + foto grandi ---------- -->
+${t.blocchi.map(([img, pos, h, testo]) => `<section class="storia">
   <div class="wrap">
-${t.blocchi.map(([img, pos, h, testo], i) => `    <div class="blocco${i % 2 ? ' inv' : ''}">
-      <div class="media"><img src="${img}"${pos ? ` style="object-position:${pos}"` : ''} alt="${esc(h)}" loading="lazy" onerror="pmManca(this)"></div>
-      <div>
-        <h3>${h}</h3>
-        <p>${testo}</p>
-      </div>
-    </div>`).join('\n')}
+    <h2>${h}</h2>
+    <p>${testo}</p>
+    <div class="foto"><img src="${img}"${pos ? ` style="object-position:${pos}"` : ''} alt="${esc(h)}" loading="lazy" onerror="pmManca(this)"></div>
   </div>
-</section>
+</section>`).join('\n')}
 ${altri.length ? `
 <!-- ---------- other products: pushes the bundle ---------- -->
 <section class="altri">
@@ -269,10 +274,14 @@ ${altri.length ? `
 </section>
 ` : ''}
 <!-- ---------- faq ---------- -->
-<section class="wrap">
-  <h2>Domande frequenti</h2>
-${faq.map(([q, a], i) => `  <details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
+${onda('su', '#c8623a')}
+<section class="fascia">
+  <div class="wrap" style="max-width:760px">
+    <h2>Domande frequenti</h2>
+${faq.map(([q, a]) => `    <details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
+  </div>
 </section>
+${onda('giu', '#c8623a')}
 
 ${FOOTER}
 
@@ -300,29 +309,28 @@ function homepage() {
 
 ${TOPBAR}
 
-<header><a href="index.html"><img src="img/logo.png" alt="Soleo"></a></header>
+${HEADER}
 
-<section class="home-hero">
-  <div class="wrap">
-    <h1>Relax per piedi e gambe</h1>
-    <p>Massaggiatori riscaldati, ciabatte che scaldano e ciabatte che fanno ridere. Tutto quello che serve ai tuoi piedi dopo una giornata lunga — o da regalare a chi non si siede mai.</p>
+<section class="home-top">
+  <div class="home-foto"><img src="img/mass-1.jpg" alt="Relax sul divano con il massaggiatore piedi Soleo"></div>
+  <div class="home-titolo">
+    <h1>Il relax che i tuoi piedi aspettano tutto il giorno</h1>
+    <p>Massaggiatori riscaldati, ciabatte che scaldano e ciabatte che fanno ridere. Per te, o da regalare a chi non si siede mai.</p>
     <a class="cta" href="#shop">Scopri i prodotti</a>
-    <div class="bundle-box">
-      <div><b>${fmt(min)}</b>a partire da</div>
-      <div><b>-${S2}%</b>su 2 pezzi</div>
-      <div><b>-${S3}%</b>da 3 in su</div>
+  </div>
+</section>
+
+<section class="altri" id="shop">
+  <div class="wrap">
+    <h2>I prodotti Soleo</h2>
+    <div class="griglia">
+      ${C.visibili.map(id => card(id, etichette[id])).join('\n      ')}
     </div>
   </div>
 </section>
 
-<section class="wrap" id="shop">
-  <h2>I prodotti Soleo</h2>
-  <div class="griglia">
-    ${C.visibili.map(id => card(id, etichette[id])).join('\n    ')}
-  </div>
-</section>
-
-<section class="altri">
+${onda('su', '#c8623a')}
+<section class="fascia">
   <div class="wrap">
     <h2>Perché Soleo</h2>
     <div class="vantaggi">
@@ -333,10 +341,11 @@ ${TOPBAR}
     </div>
   </div>
 </section>
+${onda('giu', '#c8623a')}
 
-<section class="wrap">
+<section class="wrap" style="max-width:760px">
   <h2>Domande frequenti</h2>
-${FAQ_COMUNI.map(([q, a], i) => `  <details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
+${FAQ_COMUNI.map(([q, a]) => `  <details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
 </section>
 
 ${FOOTER}

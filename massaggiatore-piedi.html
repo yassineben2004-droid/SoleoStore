@@ -19,15 +19,16 @@
 <meta property="product:price:amount" content="99.90">
 <meta property="product:price:currency" content="EUR">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/lora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
-<style>:root{--accento:#d9663a;--accento-chiaro:#faede7}</style>
+<style>:root{--accento:#c8623a;--accento-chiaro:#f8ece7}</style>
 <script>function pmManca(i){if(!i||i.dataset.m)return;i.dataset.m=1;i.style.display='none';var d=document.createElement('div');d.className='manca';d.innerHTML='<b>📷</b>'+(i.getAttribute('src')||'');i.parentNode.appendChild(d);}</script>
 </head>
 <body data-prodotto="massaggiatore">
 
-<div class="topbar">🚚 SPEDIZIONE GRATUITA · FINO AL -15% CON I BUNDLE</div>
+<div class="topbar">Spedizione gratuita in tutta Italia · Fino al -15% con i bundle</div>
 
-<header><a href="index.html"><img src="img/logo.png" alt="Soleo"></a></header>
+<header><div class="wrap testa-in"><a class="logo" href="index.html" aria-label="Soleo, torna alla home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 22a11 11 0 0 1 22 0"/><path d="M3 26h26"/><path d="M16 4v4M6.5 8.5l2.8 2.8M25.5 8.5l-2.8 2.8M2 16h3M27 16h3"/></svg><span>Soleo</span></a><nav><a href="index.html#shop">Prodotti</a><a href="contact.html">Contatti</a></nav></div></header>
 
 <div class="wrap">
   <section class="hero">
@@ -41,19 +42,17 @@
     </div>
 
     <div class="info">
-      <span class="badge">IL REGALO DI NATALE CHE USANO DAVVERO 🎁</span>
       <h1>Massaggiatore Piedi Riscaldato</h1>
       <div class="prezzo-top">99,90 €<small>il paio · spedizione gratuita</small></div>
-      <p class="sub">Infili i piedi, scegli il programma e ti rilassi sul divano. Calore fino a 45°, compressione ad aria su caviglia, collo e pianta del piede, vibrazione su tutto il piede: tre modalità e tre livelli di intensità, con i comandi a portata di dito.</p>
 
-      <div class="chips">
-        <div class="chip">🔥 Calore fino a 45°</div>
-        <div class="chip">💨 Compressione ad aria</div>
-        <div class="chip">〰️ Vibrazione</div>
-        <div class="chip">⚙️ 3 modalità · 3 intensità</div>
-      </div>
+      <ul class="punti">
+        <li>🔥 Calore fino a 45°</li>
+        <li>💨 Compressione ad aria</li>
+        <li>〰️ Vibrazione</li>
+        <li>⚙️ 3 modalità · 3 intensità</li>
+      </ul>
 
-      <div class="etichetta">SCEGLI IL TUO BUNDLE</div>
+      <div class="divisore">Bundle e risparmio</div>
       <div class="offerte" id="offerte"></div>
 
       <div class="etichetta">SCEGLI LE OPZIONI</div>
@@ -63,48 +62,45 @@
 
       <button class="cta" id="compra" type="button">Aggiungi al carrello</button>
 
-      <div class="fiducia">
-        <div><b>🚚</b>Spedizione gratuita</div>
-        <div><b>↩️</b>Reso entro 14 giorni</div>
-        <div><b>🔒</b>Pagamento sicuro</div>
-      </div>
       <div class="pagamenti"><span>VISA</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>G Pay</span></div>
+
+      <div class="info-acc">
+        <details><summary>✨ Com'è fatto</summary><p>Infili i piedi, scegli il programma e ti rilassi sul divano. Calore fino a 45°, compressione ad aria su caviglia, collo e pianta del piede, vibrazione su tutto il piede: tre modalità e tre livelli di intensità, con i comandi a portata di dito.</p></details>
+        <details><summary>🚚 Spedizione gratuita e tracciata</summary><p>Prepariamo l'ordine in 1-2 giorni lavorativi, poi la consegna richiede 7-12 giorni lavorativi. Ricevi il numero di tracciamento via email appena il pacco parte.</p></details>
+        <details><summary>↩️ Reso entro 14 giorni</summary><p>Puoi restituire il prodotto entro 14 giorni dalla consegna. Tutti i dettagli in <a href="shipping.html#returns">Spedizioni e resi</a>.</p></details>
+      </div>
     </div>
 
   </section>
 </div>
 
-<!-- ---------- description ---------- -->
-<section class="desc">
+<!-- ---------- racconto: titoli grandi + foto grandi ---------- -->
+<section class="storia">
   <div class="wrap">
-    <div class="blocco">
-      <div class="media"><img src="img/mass-1.jpg" alt="Il momento più bello della giornata" loading="lazy" onerror="pmManca(this)"></div>
-      <div>
-        <h3>Il momento più bello della giornata</h3>
-        <p>Dopo una giornata in piedi, la sera ha un nuovo rituale: divano, coperta e piedi al caldo. È il regalo che non finisce in un cassetto, perché viene usato ogni sera.</p>
-      </div>
-    </div>
-    <div class="blocco inv">
-      <div class="media"><img src="img/mass-2.jpg" alt="Tutto con un dito" loading="lazy" onerror="pmManca(this)"></div>
-      <div>
-        <h3>Tutto con un dito</h3>
-        <p>I pulsanti sono sopra il piede: accendi, scegli la modalità e l'intensità senza piegarti. Il calore si regola da solo fino a 45°.</p>
-      </div>
-    </div>
-    <div class="blocco">
-      <div class="media"><img src="img/mass-3.jpg" alt="Avvolge tutto il piede" loading="lazy" onerror="pmManca(this)"></div>
-      <div>
-        <h3>Avvolge tutto il piede</h3>
-        <p>Le camere d'aria stringono dolcemente caviglia, collo e pianta del piede, mentre la vibrazione lavora su tutta la suola. Tu devi solo rilassarti.</p>
-      </div>
-    </div>
-    <div class="blocco inv">
-      <div class="media"><img src="img/mass-5.jpg" alt="Pronto da mettere sotto l'albero" loading="lazy" onerror="pmManca(this)"></div>
-      <div>
-        <h3>Pronto da mettere sotto l'albero</h3>
-        <p>Arriva nella sua scatola, pronto da regalare. Al checkout puoi inserire direttamente l'indirizzo di chi lo riceve.</p>
-      </div>
-    </div>
+    <h2>Il momento più bello della giornata</h2>
+    <p>Dopo una giornata in piedi, la sera ha un nuovo rituale: divano, coperta e piedi al caldo. È il regalo che non finisce in un cassetto, perché viene usato ogni sera.</p>
+    <div class="foto"><img src="img/mass-1.jpg" alt="Il momento più bello della giornata" loading="lazy" onerror="pmManca(this)"></div>
+  </div>
+</section>
+<section class="storia">
+  <div class="wrap">
+    <h2>Tutto con un dito</h2>
+    <p>I pulsanti sono sopra il piede: accendi, scegli la modalità e l'intensità senza piegarti. Il calore si regola da solo fino a 45°.</p>
+    <div class="foto"><img src="img/mass-2.jpg" alt="Tutto con un dito" loading="lazy" onerror="pmManca(this)"></div>
+  </div>
+</section>
+<section class="storia">
+  <div class="wrap">
+    <h2>Avvolge tutto il piede</h2>
+    <p>Le camere d'aria stringono dolcemente caviglia, collo e pianta del piede, mentre la vibrazione lavora su tutta la suola. Tu devi solo rilassarti.</p>
+    <div class="foto"><img src="img/mass-3.jpg" alt="Avvolge tutto il piede" loading="lazy" onerror="pmManca(this)"></div>
+  </div>
+</section>
+<section class="storia">
+  <div class="wrap">
+    <h2>Pronto da mettere sotto l'albero</h2>
+    <p>Arriva nella sua scatola, pronto da regalare. Al checkout puoi inserire direttamente l'indirizzo di chi lo riceve.</p>
+    <div class="foto"><img src="img/mass-5.jpg" alt="Pronto da mettere sotto l'albero" loading="lazy" onerror="pmManca(this)"></div>
   </div>
 </section>
 
@@ -130,19 +126,25 @@
 </section>
 
 <!-- ---------- faq ---------- -->
-<section class="wrap">
-  <h2>Domande frequenti</h2>
-  <details open><summary>Che differenza c'è tra Paio e Singolo?</summary><p>Il Paio contiene 2 massaggiatori, uno per piede. Il Singolo contiene 1 massaggiatore.</p></details>
-  <details><summary>Va bene per il mio piede?</summary><p>Si adatta alla maggior parte dei piedi adulti. Se hai un piede molto grande (oltre il 45) scrivici prima di ordinare.</p></details>
-  <details><summary>È un dispositivo medico?</summary><p>No. È un prodotto per il comfort e il relax, non una cura per nessuna patologia. Se sei in gravidanza, hai il diabete, problemi di circolazione, un pacemaker o qualsiasi condizione medica, chiedi al tuo medico prima di usarlo. Non usarlo su pelle lesa o irritata e non addormentarti con il calore acceso.</p></details>
-  <details><summary>Per quanto tempo lo uso?</summary><p>Una sessione da 15 minuti è perfetta. Fai una pausa tra una sessione e l'altra e segui sempre le istruzioni nella confezione.</p></details>
-  <details><summary>Come funzionano gli sconti bundle?</summary><p>Più pezzi metti nel carrello, più risparmi su tutto: 2 pezzi -10%, 3 o più -15%. Si applica da solo, senza codici.</p></details>
-  <details><summary>Quanto ci mette la spedizione?</summary><p>Gli ordini vengono preparati in 1-2 giorni lavorativi, poi la consegna richiede 7-12 giorni lavorativi. La spedizione è gratuita in tutta Italia e ricevi il numero di tracciamento via email appena il pacco parte.</p></details>
-  <details><summary>Resi e rimborsi</summary><p>Puoi restituire il tuo ordine entro 14 giorni dalla consegna (diritto di recesso). Le spese di restituzione sono a carico del cliente e il rimborso arriva dopo che abbiamo ricevuto e controllato il prodotto. Tutti i dettagli in <a href="shipping.html#returns">Spedizioni e resi</a>.</p></details>
+<svg class="onda su" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C260 4 520 4 760 26s520 30 680 4V60H0z" fill="#c8623a" opacity=".35"/><path d="M0 40C300 14 560 18 800 36s460 22 640 2V60H0z" fill="#c8623a"/></svg>
+<section class="fascia">
+  <div class="wrap" style="max-width:760px">
+    <h2>Domande frequenti</h2>
+    <details><summary>Che differenza c'è tra Paio e Singolo?</summary><p>Il Paio contiene 2 massaggiatori, uno per piede. Il Singolo contiene 1 massaggiatore.</p></details>
+    <details><summary>Va bene per il mio piede?</summary><p>Si adatta alla maggior parte dei piedi adulti. Se hai un piede molto grande (oltre il 45) scrivici prima di ordinare.</p></details>
+    <details><summary>È un dispositivo medico?</summary><p>No. È un prodotto per il comfort e il relax, non una cura per nessuna patologia. Se sei in gravidanza, hai il diabete, problemi di circolazione, un pacemaker o qualsiasi condizione medica, chiedi al tuo medico prima di usarlo. Non usarlo su pelle lesa o irritata e non addormentarti con il calore acceso.</p></details>
+    <details><summary>Per quanto tempo lo uso?</summary><p>Una sessione da 15 minuti è perfetta. Fai una pausa tra una sessione e l'altra e segui sempre le istruzioni nella confezione.</p></details>
+    <details><summary>Come funzionano gli sconti bundle?</summary><p>Più pezzi metti nel carrello, più risparmi su tutto: 2 pezzi -10%, 3 o più -15%. Si applica da solo, senza codici.</p></details>
+    <details><summary>Quanto ci mette la spedizione?</summary><p>Gli ordini vengono preparati in 1-2 giorni lavorativi, poi la consegna richiede 7-12 giorni lavorativi. La spedizione è gratuita in tutta Italia e ricevi il numero di tracciamento via email appena il pacco parte.</p></details>
+    <details><summary>Resi e rimborsi</summary><p>Puoi restituire il tuo ordine entro 14 giorni dalla consegna (diritto di recesso). Le spese di restituzione sono a carico del cliente e il rimborso arriva dopo che abbiamo ricevuto e controllato il prodotto. Tutti i dettagli in <a href="shipping.html#returns">Spedizioni e resi</a>.</p></details>
+  </div>
 </section>
+<svg class="onda giu" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v26c-180 26-420 30-680 8S260 6 0 30z" fill="#c8623a"/></svg>
 
+<div class="pie-onda"><svg class="onda su" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C260 4 520 4 760 26s520 30 680 4V60H0z" fill="#c8623a" opacity=".35"/><path d="M0 40C300 14 560 18 800 36s460 22 640 2V60H0z" fill="#c8623a"/></svg></div>
 <footer>
   <div class="wrap">
+    <div class="logo" style="justify-content:center;color:#fff;margin-bottom:14px"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 22a11 11 0 0 1 22 0"/><path d="M3 26h26"/><path d="M16 4v4M6.5 8.5l2.8 2.8M25.5 8.5l-2.8 2.8M2 16h3M27 16h3"/></svg><span>Soleo</span></div>
     <a href="index.html">Tutti i prodotti</a>
     <a href="terms.html">Termini di vendita</a>
     <a href="privacy.html">Privacy e cookie</a>
@@ -152,6 +154,7 @@
       Soleo · Email: info@soleostore.eu<br>
       Prezzi in euro, IVA inclusa. I colori possono variare leggermente rispetto alle foto a seconda dello schermo.
     </div>
+    <div class="pagamenti" style="margin-top:16px"><span>VISA</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>G Pay</span></div>
   </div>
 </footer>
 
